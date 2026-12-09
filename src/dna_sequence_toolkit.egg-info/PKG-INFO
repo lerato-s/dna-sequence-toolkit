@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: dna-sequence-toolkit
+Version: 0.1.0
+Summary: A Python toolkit for DNA sequence analysis
+Requires-Python: >=3.11
