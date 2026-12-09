@@ -61,6 +61,15 @@ class DNASequence:
         gc = self.gc_count()
         gc_per = (gc / total) * 100
         return gc_per
+    
+    def transcribe(self):
+        trans_seq = []
+        for base in self.sequence:
+            if base == "T":
+                base = "U"
+            trans_seq.append(base)
+        
+        return "".join(trans_seq)
         
 
     
