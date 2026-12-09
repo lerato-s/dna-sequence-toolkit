@@ -46,8 +46,21 @@ class DNASequence:
         return rev
 
 
-seq = DNASequence("ATGCC")
-print(seq.reverse_complement)
+    def gc_count(self):
+        count = 0
+
+        for base in self.sequence:
+            if base == "G" or base == "C":
+                count = count + 1
+        
+        return count
+    
+
+    def gc_content(self):
+        total = self.length()
+        gc = self.gc_count()
+        gc_per = (gc / total) * 100
+        return gc_per
         
 
     

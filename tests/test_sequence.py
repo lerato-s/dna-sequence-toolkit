@@ -51,3 +51,22 @@ def test_reverse_complement():
     dna3 = DNASequence("GGCCAA")
     assert dna3.reverse_complement() == "TTGGCC"
 
+
+def test_gc_content():
+    dna1 = DNASequence("ATGC")
+    assert dna1.gc_count() == 2
+    assert dna1.gc_content() == 50.0
+
+    dna2 = DNASequence("AAAA")
+    assert dna2.gc_count() == 0
+    assert dna2.gc_content() == 0
+
+    dna3 = DNASequence("GGCC")
+    assert dna3.gc_count() == 4
+    assert dna3.gc_content() == 100.0
+    
+
+def test_gc_content_decimal():
+    dna = DNASequence("AAGTC")
+    assert dna.gc_content() == 40.0
+
