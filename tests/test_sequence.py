@@ -64,9 +64,32 @@ def test_gc_content():
     dna3 = DNASequence("GGCC")
     assert dna3.gc_count() == 4
     assert dna3.gc_content() == 100.0
-    
+
 
 def test_gc_content_decimal():
     dna = DNASequence("AAGTC")
     assert dna.gc_content() == 40.0
+
+
+def test_transcription():
+    dna1 = DNASequence("ATGC")
+    assert dna1.transcribe() == "AUGC"
+
+    dna2 = DNASequence("AAAA")
+    assert dna2.transcribe() == "AAAA"
+
+    dna3 = DNASequence("TTTT")
+    assert dna3.transcribe() == "UUUU"
+
+    dna4 = DNASequence("GGCC")
+    assert dna4.transcribe() == "GGCC"
+
+    dna5 = DNASequence("AAGTC")
+    assert dna5.transcribe() == "AAGUC"
+
+
+def test_transcription_preserves_original():
+    dna = DNASequence("ATGC")
+    dna.transcribe()
+    assert dna.sequence == "ATGC"
 
