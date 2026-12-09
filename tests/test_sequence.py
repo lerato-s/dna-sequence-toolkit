@@ -31,8 +31,23 @@ def test_empty_sequence():
 def test_length():
     dna = DNASequence("ATGC")
     assert dna.length() == 4
-    
+
 
 def test_lowercase_sequence():
     dna = DNASequence("atgc")
     assert dna.sequence == "ATGC"
+
+
+def test_complement():
+    dna = DNASequence("ATGC")
+    assert dna.complement() == "TACG"
+
+
+def test_reverse_complement():
+    dna1 = DNASequence("ATGC")
+    assert dna1.reverse_complement() == "GCAT"
+    dna2 = DNASequence("AAGTC")
+    assert dna2.reverse_complement() == "GACTT"
+    dna3 = DNASequence("GGCCAA")
+    assert dna3.reverse_complement() == "TTGGCC"
+

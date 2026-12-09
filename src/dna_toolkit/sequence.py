@@ -23,6 +23,34 @@ class DNASequence:
     def length(self):
         return len(self.sequence)
     
+    
+    def complement(self):
+        comp = {
+            "A" : "T",
+            "T" : "A",
+            "G" : "C",
+            "C" : "G"
+        }
+
+        comp_seq = []
+
+        for base in self.sequence:
+            comp_seq.append(comp[base])
+
+        return "".join(comp_seq)
+    
+
+    def reverse_complement(self):
+        comp = self.complement()
+        rev = comp[::-1]
+        return rev
+
+
+seq = DNASequence("ATGCC")
+print(seq.reverse_complement)
+        
+
+    
 
     
 
